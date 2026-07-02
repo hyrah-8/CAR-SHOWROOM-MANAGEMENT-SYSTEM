@@ -1,0 +1,49 @@
+
+CREATE TABLE admin (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(120) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE brand (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    brand_name VARCHAR(150) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE user (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    full_name VARCHAR(150) NOT NULL,
+    email VARCHAR(120) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    mobile VARCHAR(20),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE car (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    brand_id INT NOT NULL,
+    car_title VARCHAR(200) NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    model_year INT,
+    fuel_type VARCHAR(50),
+    seating_capacity INT,
+    image VARCHAR(255),
+    description TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (brand_id) REFERENCES brand(id) ON DELETE CASCADE
+);
+CREATE TABLE enquiry (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT,
+    car_id INT,
+    message TEXT,
+    enquiry_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE SET NULL,
+    FOREIGN KEY (car_id) REFERENCES car(id) ON DELETE CASCADE
+);
+INSERT INTO admin (name, email, password)
+VALUES ('Admin', 'admin@gmail.com', 'scrypt:32768:8:1$OFTHlJx2R76y5nyM$f067c5c418e0bd9301399db12a14e1fbbe96cc5d49c1af5889e84c96a7474615b1c2a7e8382198d94dfbccfe7ec01b45f29a4e46ad038d1512f5a3ad23feabf2');
+SHOW TABLES;
+
+
+
